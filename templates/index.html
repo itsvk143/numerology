@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover your Destiny, Soul Urge, Personality, and Life Path numbers using Pythagorean and Chaldean numerology calculator.">
+    <title>AetherNumerology | Premium Cosmic Numerology Calculator</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <!-- Background Elements -->
+    <div class="stars"></div>
+    <div class="nebula-1"></div>
+    <div class="nebula-2"></div>
+
+    <div class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-compass-drafting logo-icon"></i>
+                <span class="logo-text">AetherNumerology</span>
+            </div>
+            <p class="tagline">Unlock the cosmic vibration of your name and birth date</p>
+        </header>
+
+        <!-- Main Workspace -->
+        <main class="app-main">
+            <!-- Form Card -->
+            <section class="card form-card">
+                <h2 class="section-title"><i class="fa-solid fa-wand-magic-sparkles icon-gold"></i> Calculate Your Profile</h2>
+                <form id="numerology-form" novalidate>
+                    <!-- Name input -->
+                    <div class="input-group">
+                        <label for="name-input">Full Name</label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-user input-icon"></i>
+                            <input type="text" id="name-input" name="name" placeholder="Enter your full name..." required autocomplete="off">
+                        </div>
+                        <span class="error-msg" id="name-error">Please enter a valid name (letters and spaces only)</span>
+                    </div>
+
+                    <!-- Birth Date input -->
+                    <div class="input-group">
+                        <label for="date-input">Date of Birth <span class="optional">(Optional - for Life Path)</span></label>
+                        <div class="input-wrapper">
+                            <i class="fa-regular fa-calendar-days input-icon"></i>
+                            <input type="date" id="date-input" name="birthdate">
+                        </div>
+                    </div>
+
+                    <!-- System selection -->
+                    <div class="input-group">
+                        <label>Numerology System</label>
+                        <div class="system-toggle-container">
+                            <button type="button" class="system-btn active" data-system="pythagorean">
+                                <span class="system-title">Pythagorean</span>
+                                <span class="system-desc">Western standard, letters 1-9</span>
+                            </button>
+                            <button type="button" class="system-btn" data-system="chaldean">
+                                <span class="system-title">Chaldean</span>
+                                <span class="system-desc">Ancient mystical, letters 1-8</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span>Reveal Cosmic Numbers</span>
+                        <i class="fa-solid fa-chevron-right btn-arrow"></i>
+                    </button>
+                </form>
+            </section>
+
+            <!-- Results Showcase (Initially hidden) -->
+            <section class="results-container hidden" id="results-section">
+                <!-- Overview Row -->
+                <div class="results-grid">
+                    <!-- Destiny Card -->
+                    <div class="card result-card" data-target="destiny">
+                        <div class="card-glow"></div>
+                        <div class="result-card-header">
+                            <h3>Destiny / Expression</h3>
+                            <i class="fa-solid fa-star icon-metric"></i>
+                        </div>
+                        <div class="number-display" id="destiny-num">-</div>
+                        <p class="number-label">Talents & Life Purpose</p>
+                        <div class="keywords-container" id="destiny-keywords"></div>
+                    </div>
+
+                    <!-- Soul Urge Card -->
+                    <div class="card result-card" data-target="soul_urge">
+                        <div class="card-glow"></div>
+                        <div class="result-card-header">
+                            <h3>Soul Urge / Heart's Desire</h3>
+                            <i class="fa-solid fa-heart icon-metric"></i>
+                        </div>
+                        <div class="number-display" id="soul-urge-num">-</div>
+                        <p class="number-label">Inner Desires & Motivations</p>
+                        <div class="keywords-container" id="soul-urge-keywords"></div>
+                    </div>
+
+                    <!-- Personality Card -->
+                    <div class="card result-card" data-target="personality">
+                        <div class="card-glow"></div>
+                        <div class="result-card-header">
+                            <h3>Personality Number</h3>
+                            <i class="fa-solid fa-eye icon-metric"></i>
+                        </div>
+                        <div class="number-display" id="personality-num">-</div>
+                        <p class="number-label">Outer Persona & Perceptions</p>
+                        <div class="keywords-container" id="personality-keywords"></div>
+                    </div>
+
+                    <!-- Life Path Card (Optional) -->
+                    <div class="card result-card hidden" id="lifepath-card" data-target="life_path">
+                        <div class="card-glow"></div>
+                        <div class="result-card-header">
+                            <h3>Life Path Number</h3>
+                            <i class="fa-solid fa-road icon-metric"></i>
+                        </div>
+                        <div class="number-display" id="lifepath-num">-</div>
+                        <p class="number-label">Core Journey & Destiny</p>
+                        <div class="keywords-container" id="lifepath-keywords"></div>
+                    </div>
+                </div>
+
+                <!-- Detailed Breakdown Sections -->
+                <div class="details-row">
+                    <!-- Letter Breakdown Grid -->
+                    <div class="card breakdown-card">
+                        <h2 class="section-title"><i class="fa-solid fa-calculator icon-gold"></i> Letter Value Breakdown</h2>
+                        <p class="breakdown-subtitle">How your name translates to numeric vibrations:</p>
+                        <div class="letter-grid" id="letter-grid-container">
+                            <!-- Letters will be rendered dynamically here -->
+                        </div>
+                        <div class="legend">
+                            <span class="legend-item"><span class="dot vowel"></span> Vowels (Soul Urge)</span>
+                            <span class="legend-item"><span class="dot consonant"></span> Consonants (Personality)</span>
+                        </div>
+                    </div>
+
+                    <!-- Description Viewport -->
+                    <div class="card description-card" id="description-viewport">
+                        <div class="tab-header">
+                            <button class="tab-btn active" data-tab="destiny">Destiny</button>
+                            <button class="tab-btn" data-tab="soul_urge">Soul Urge</button>
+                            <button class="tab-btn" data-tab="personality">Personality</button>
+                            <button class="tab-btn hidden" data-tab="life_path" id="lifepath-tab">Life Path</button>
+                            <button class="tab-btn hidden" data-tab="birthday" id="birthday-tab">Birthday</button>
+                        </div>
+                        <div class="tab-content">
+                            <h3 class="tab-content-title" id="tab-title">Destiny Number</h3>
+                            <p class="tab-content-text" id="tab-text">Select a metric above to view your personalized profile details.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Lo Shu Grid Section (Initially hidden, only active when Date of Birth is provided) -->
+                <div class="details-row hidden" id="loshu-section" style="margin-top: 2rem;">
+                    <!-- Lo Shu Grid Card -->
+                    <div class="card loshu-card">
+                        <h2 class="section-title"><i class="fa-solid fa-table-cells icon-gold"></i> Lo Shu Magic Grid</h2>
+                        <p class="breakdown-subtitle">3x3 magic square from your Birth Date + Driver & Conductor numbers:</p>
+                        
+                        <div class="loshu-meta">
+                            <div class="loshu-meta-item">
+                                <span class="meta-label">Driver (Psychic)</span>
+                                <span class="meta-val" id="loshu-driver">-</span>
+                            </div>
+                            <div class="loshu-meta-item">
+                                <span class="meta-label">Conductor (Destiny)</span>
+                                <span class="meta-val" id="loshu-conductor">-</span>
+                            </div>
+                        </div>
+
+                        <div class="loshu-grid">
+                            <div class="loshu-cell" data-cell="4"><span class="cell-bg-num">4</span><span class="cell-content" id="loshu-cell-4">-</span></div>
+                            <div class="loshu-cell" data-cell="9"><span class="cell-bg-num">9</span><span class="cell-content" id="loshu-cell-9">-</span></div>
+                            <div class="loshu-cell" data-cell="2"><span class="cell-bg-num">2</span><span class="cell-content" id="loshu-cell-2">-</span></div>
+                            
+                            <div class="loshu-cell" data-cell="3"><span class="cell-bg-num">3</span><span class="cell-content" id="loshu-cell-3">-</span></div>
+                            <div class="loshu-cell" data-cell="5"><span class="cell-bg-num">5</span><span class="cell-content" id="loshu-cell-5">-</span></div>
+                            <div class="loshu-cell" data-cell="7"><span class="cell-bg-num">7</span><span class="cell-content" id="loshu-cell-7">-</span></div>
+                            
+                            <div class="loshu-cell" data-cell="8"><span class="cell-bg-num">8</span><span class="cell-content" id="loshu-cell-8">-</span></div>
+                            <div class="loshu-cell" data-cell="1"><span class="cell-bg-num">1</span><span class="cell-content" id="loshu-cell-1">-</span></div>
+                            <div class="loshu-cell" data-cell="6"><span class="cell-bg-num">6</span><span class="cell-content" id="loshu-cell-6">-</span></div>
+                        </div>
+
+                        <!-- Completed Planes Panel -->
+                        <div class="completed-planes-container" id="completed-planes-container">
+                            <div class="completed-planes-title">Completed Planes (Lines of Strength)</div>
+                            <ul class="completed-planes-list" id="completed-planes-list">
+                                <!-- Will be populated dynamically -->
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Lo Shu Grid Details Card -->
+                    <div class="card loshu-details-card" id="loshu-details-viewport">
+                        <div class="tab-content">
+                            <h3 class="tab-content-title" id="loshu-title">Lo Shu Grid Analysis</h3>
+                            <div id="loshu-details-content">
+                                <p class="tab-content-text">Click on any cell in the Lo Shu Grid to view its element, direction, core significance, and frequency analysis based on your birth date.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Karmic & Challenges Insights Section (Initially hidden) -->
+                <div class="card karmic-card hidden" id="karmic-section" style="margin-top: 2rem; width: 100%;">
+                    <div class="card-glow"></div>
+                    <h2 class="section-title"><i class="fa-solid fa-triangle-exclamation icon-gold"></i> Karmic Lessons & Challenge Paths</h2>
+                    <p class="breakdown-subtitle">Deeper evolutionary obstacles and life stages calculated from your profile:</p>
+                    
+                    <div class="karmic-grid-layout">
+                        <!-- Karmic Lessons -->
+                        <div class="karmic-column">
+                            <h3 class="karmic-sub-title"><i class="fa-solid fa-circle-minus" style="color: #ef4444;"></i> Karmic Lessons (Missing Name Numbers)</h3>
+                            <p class="karmic-text-hint">Numbers missing from your name letters indicate vital lessons to learn in this life:</p>
+                            <ul class="karmic-list" id="karmic-lessons-list">
+                                <!-- Populated dynamically -->
+                            </ul>
+                        </div>
+                        
+                        <!-- Karmic Debts -->
+                        <div class="karmic-column">
+                            <h3 class="karmic-sub-title"><i class="fa-solid fa-biohazard" style="color: #f97316;"></i> Karmic Debts</h3>
+                            <p class="karmic-text-hint">Alerts representing deep patterns that require conscious discipline and balancing:</p>
+                            <div class="karmic-debts-container" id="karmic-debts-list">
+                                <!-- Populated dynamically -->
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Challenge Numbers (Requires DOB) -->
+                    <div class="challenges-container hidden" id="challenges-container" style="margin-top: 1.75rem; border-top: 1px solid var(--card-border); padding-top: 1.25rem;">
+                        <h3 class="karmic-sub-title" style="margin-bottom: 1rem;"><i class="fa-solid fa-mountain" style="color: #3b82f6;"></i> Life Path Challenge Cycles</h3>
+                        <div class="challenges-grid" id="challenges-grid">
+                            <!-- Challenges stages populated dynamically -->
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <p>&copy; 2026 AetherNumerology. Deeply crafted for cosmic insights.</p>
+        </footer>
+    </div>
+    <!-- Custom JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
