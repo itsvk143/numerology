@@ -1,6 +1,6 @@
 document.addEventListener('DOMContentLoaded', () => {
     // State variables
-    let currentSystem = 'pythagorean';
+    let currentSystem = 'chaldean';
     let calculationResults = null;
 
     // Elements

@@ -51,7 +51,7 @@ def calculate_challenges(month, day, year):
     
     return [ch1, ch2, ch3, ch4]
 
-def calculate_numerology(name, birthdate=None, system="pythagorean"):
+def calculate_numerology(name, birthdate=None, system="chaldean"):
     # Clean name: keep letters and spaces
     name_clean = ''.join(c.upper() for c in name if c.isalpha() or c.isspace())
     
@@ -245,7 +245,7 @@ def calculate():
     data = request.get_json() or {}
     name = data.get('name', '').strip()
     birthdate = data.get('birthdate', '').strip() or None
-    system = data.get('system', 'pythagorean').lower()
+    system = data.get('system', 'chaldean').lower()
     
     if not name:
         return jsonify({'error': 'Name is required.'}), 400
